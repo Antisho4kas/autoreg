@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "AWS IAM Identity Center — Auto Register",
+  "version": "1.0.0",
+  "description": "Автоматически создаёт пользователей в AWS IAM Identity Center.",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting",
+    "tabs",
+    "downloads",
+    "clipboardRead",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "https://*.console.aws.amazon.com/*",
+    "https://*.amazonaws.com/*",
+    "https://*.amazon.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16":  "icon.png",
+      "48":  "icon.png",
+      "128": "icon.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.console.aws.amazon.com/*",
+        "https://*.amazonaws.com/*",
+        "https://*.amazon.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
